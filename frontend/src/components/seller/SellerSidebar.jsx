@@ -9,6 +9,8 @@ import {
 import { logoutUser } from '../../store/slices/authSlice';
 import toast from 'react-hot-toast';
 
+import logo from '../../assets/Korvix.png'
+
 const navItems = [
   { section: 'Main' },
   { label: 'Dashboard',    icon: FiGrid,        to: '/seller/dashboard' },
@@ -57,9 +59,12 @@ const SellerSidebar = ({ isOpen, onClose }) => {
         <div className="sidebar-logo">
           <a href="/seller/dashboard ">
             {/* <span>e</span>Shop <span style={{ fontSize: 12, opacity: 0.6, fontWeight: 400 }}>Seller</span> */}
-
+ <a href="/" className="text-decoration-none d-flex align-items-center gap-2">
+            <img src={logo} alt="Korvix" style={{ height: 42, width: 'auto', objectFit: 'contain' }} />
+            <span style={{ fontSize: 13, fontWeight: 600, color: '#131212', opacity: 0.7 }}>Saller</span>
+          </a>
             
-          <div className="admin-sidebar-logo">
+          {/* <div className="admin-sidebar-logo">
   <span style={{ color: "#0B1F3A" }}>KO</span>
   <span style={{ color: "#FF6A00" }}>R</span>
   <span style={{ color: "#0B1F3A" }}>VI</span>
@@ -77,7 +82,7 @@ const SellerSidebar = ({ isOpen, onClose }) => {
   >
     Saller
   </span>
-</div>
+</div> */}
           </a>
         </div>
 

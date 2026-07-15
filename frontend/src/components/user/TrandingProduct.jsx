@@ -9,13 +9,13 @@ const TrendingProducts = () => {
   const [loading, setLoading]   = useState(true);
 
   useEffect(() => {
-    productApi.getAllProducts({ limit: 12, trending: 'true', status: 'active' })
+    productApi.getAllProducts({ limit: 8, trending: 'true', status: 'active' })
       .then((res) => {
         if (res.success) {
           const list = res.products || [];
           // fallback: if no trending, get latest
           if (list.length === 0) {
-            return productApi.getAllProducts({ limit: 12, sort: 'latest', status: 'active' });
+            return productApi.getAllProducts({ limit: 8, sort: 'latest', status: 'active' });
           }
           setProducts(list);
         }

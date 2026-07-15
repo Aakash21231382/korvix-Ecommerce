@@ -252,3 +252,49 @@ body {
 /* ── Spin animation for refresh icons ─────────────────────────────── */
 @keyframes spin { to { transform: rotate(360deg); } }
 .spin { animation: spin 0.7s linear infinite; display: inline-block; }
+
+
+
+
+
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main Circle */
+
+.loader-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: #ffffff;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.12),
+    0 0 50px rgba(99, 102, 241, 0.15),
+    inset 0 0 15px rgba(255,255,255,.8);
+}
+
+/* Logo */
+
+.loader-logo {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+}
+
+

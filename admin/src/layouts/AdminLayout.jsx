@@ -3,7 +3,7 @@ import { Outlet, Navigate, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import Sidebar from '../components/layouts/Sidebar';
 import Topbar  from '../components/layouts/Topbar';
-
+import Loader from '../components/shared/Loader';
 const PageLoader = () => (
   <div
     className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
@@ -51,7 +51,7 @@ const AdminLayout = () => {
 
   useEffect(() => {
     setLoading(true);
-    const t = setTimeout(() => setLoading(false), 400);
+    const t = setTimeout(() => setLoading(false), 2000);
     return () => clearTimeout(t);
   }, [pathname]);
 
@@ -65,7 +65,7 @@ const AdminLayout = () => {
 
   return (
     <div style={{ minHeight: '100vh', background: '#f1f5f9' }}>
-      {loading && <PageLoader />}
+      {loading && <Loader />}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <Topbar   onMenuClick={() => setSidebarOpen(true)} title={title} />
       <main className="admin-main">

@@ -1,35 +1,43 @@
-import React from 'react';
-import logoImg from '../../assets/Korvix.png';
 
-const Loader = ({ fullScreen = false }) => {
-  const loaderContent = (
-    <div className="d-flex flex-column justify-content-center align-items-center gap-3" style={{ minHeight: fullScreen ? '100vh' : '200px' }}>
-      <img
-        src={logoImg}
-        alt="Korvix"
-        style={{
-          height: 44,
-          width: 'auto',
-          objectFit: 'contain',
-          animation: 'pulse 1.2s ease-in-out infinite',
+
+import React from "react";
+import { motion } from "framer-motion";
+
+import logoImg from "../../assets/Korvix.png";
+
+const Loader = ({ text = "Loading..." }) => {
+  return (
+    <div className="loader-overlay">
+      <motion.div
+        className="loader-circle"
+        animate={{
+          y: [0, -10, 0],
+          scale: [1, 1.03, 1],
         }}
-      />
-      <div className="spinner-border text-primary" role="status" style={{ width: '2.5rem', height: '2.5rem' }}>
-        <span className="visually-hidden">Loading...</span>
-      </div>
-      <style>{`@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }`}</style>
+        transition={{
+          duration: 2,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      >
+        <motion.img
+          src={logoImg}
+          alt="Logo"
+          className="loader-logo"
+          animate={{
+            scale: [1, 1.08, 1],
+          }}
+          transition={{
+            duration: 1.5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      </motion.div>
+
+     
     </div>
   );
-
-  if (fullScreen) {
-    return (
-      <div className="position-fixed top-0 start-0 w-100 h-100 bg-white" style={{ zIndex: 9999, opacity: 0.95 }}>
-        {loaderContent}
-      </div>
-    );
-  }
-
-  return loaderContent;
 };
 
 export default Loader;

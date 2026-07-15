@@ -70,7 +70,7 @@ const Sidebar = ({ isOpen, onClose }) => {
 
         <div className="admin-sidebar-logo">
           <a href="/" className="text-decoration-none d-flex align-items-center gap-2">
-            <img src={logoImg} alt="Korvix" style={{ height: 32, width: 'auto', objectFit: 'contain' }} />
+            <img src={logoImg} alt="Korvix" style={{ height: 42, width: 'auto', objectFit: 'contain' }} />
             <span style={{ fontSize: 13, fontWeight: 600, color: '#131212', opacity: 0.7 }}>Admin</span>
           </a>
         </div>

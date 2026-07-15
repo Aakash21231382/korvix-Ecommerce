@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import SellerSidebar from '../components/seller/SellerSidebar';
 import SellerNavbar from '../components/seller/SellerNavbar';
-
+import Loader from '../components/common/Loader';
 const PageLoader = () => (
   <div
     className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
@@ -57,7 +57,7 @@ const SellerLayout = () => {
 
   return (
     <div className="seller-layout">
-      {loading && <PageLoader />}
+      {loading && <Loader />}
       <SellerSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <div style={{ flex: 1 }}>
         <SellerNavbar onMenuClick={() => setSidebarOpen(true)} pageTitle={title} breadcrumb={`Seller / ${title}`} />

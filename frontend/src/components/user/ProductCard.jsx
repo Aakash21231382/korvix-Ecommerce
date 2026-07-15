@@ -126,7 +126,7 @@ const ProductCard = ({ product }) => {
           </div>
 
           {/* Only Add to Cart — Buy Now is on product detail page */}
-          <button
+          {/* <button
             onClick={handleAddToCart}
             className="btn btn-outline-primary w-100 fw-medium d-flex align-items-center justify-content-center gap-2 rounded-pill"
             disabled={addingCart || product.stock === 0}
@@ -136,7 +136,7 @@ const ProductCard = ({ product }) => {
               : <FiShoppingCart size={16} />
             }
             <span>{product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}</span>
-          </button>
+          </button> */}
         </div>
       </div>
     </motion.div>
