@@ -57,7 +57,7 @@ const Login = () => {
   return (
     <div className="min-vh-100 d-flex align-items-center justify-content-center bg-light py-5 px-3">
       <motion.div
-        className="card shadow-lg border-0 rounded-4 w-100"
+        className="card shadow-lg border-0 rounded-4 w-100 login-form "
         style={{ maxWidth: 460 }}
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -66,7 +66,7 @@ const Login = () => {
         <div className="card-body p-4 p-md-5">
           <div className="text-center mb-4">
             <Link to="/" className="text-decoration-none d-inline-block mb-3">
-              <img src={logoImg} alt="Korvix" style={{ height: 42, width: 'auto', objectFit: 'contain' }} />
+              <img src={logoImg} alt="Korvix" style={{ height: 82, width: 'auto', objectFit: 'contain', borderRadius:50 }} />
             </Link>
             <h3 className="fw-bold text-dark mb-1">Welcome Back</h3>
             <p className="text-muted mb-0" style={{ fontSize: 14 }}>Sign in to your account</p>
@@ -83,7 +83,7 @@ const Login = () => {
                 <input
                   type="email" name="email"
                   className="form-control border-start-0 ps-0"
-                  placeholder="name@example.com"
+                  placeholder="Enter your email"
                   value={formData.email}
                   onChange={handleChange}
                   disabled={loading}
@@ -107,7 +107,7 @@ const Login = () => {
                 <input
                   type={showPwd ? 'text' : 'password'} name="password"
                   className="form-control border-start-0 border-end-0 ps-0"
-                  placeholder="Your password"
+                  placeholder="Enter your password"
                   value={formData.password}
                   onChange={handleChange}
                   disabled={loading}
@@ -140,7 +140,7 @@ const Login = () => {
             </p>
             <p className="text-muted mb-0" style={{ fontSize: 13 }}>
               Want to sell?{' '}
-              <Link to="/seller/register" className="text-decoration-none fw-semibold" style={{ color: '#10b981' }}>
+              <Link to="/seller/register" className="text-decoration-none fw-semibold" style={{ color: '#000000' }}>
                 Register as Seller
               </Link>
             </p>

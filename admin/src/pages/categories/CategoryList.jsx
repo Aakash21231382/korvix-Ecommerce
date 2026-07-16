@@ -77,7 +77,7 @@ const CategoryList = () => {
               <span className="input-group-text bg-light border-end-0"><FiSearch size={14} /></span>
               <input className="form-control bg-light border-start-0 ps-0" placeholder="Search categories..." value={search} onChange={(e) => setSearch(e.target.value)} />
             </div>
-            <button className="btn btn-admin d-flex align-items-center gap-2" onClick={openAdd}>
+            <button className="btn btn-admin d-flex align-items-center gap-2 bg-success" onClick={openAdd}>
               <FiPlus size={15} /> Add Category
             </button>
           </div>
@@ -172,10 +172,10 @@ const CategoryList = () => {
                       </div>
                     </div>
                     <div className="modal-footer border-0 px-4 pb-4 pt-0 d-flex gap-2">
-                      <button type="button" className="btn btn-ghost flex-fill fw-medium" onClick={() => setShowModal(false)}>
+                      <button type="button" className="btn btn-ghost flex-fill fw-medium bg-danger" onClick={() => setShowModal(false)}>
                         <FiX size={13} className="me-1" /> Cancel
                       </button>
-                      <button type="submit" className="btn btn-admin flex-fill fw-semibold d-flex align-items-center justify-content-center gap-2" disabled={saving}>
+                      <button type="submit" className="btn btn-admin flex-fill fw-semibold d-flex align-items-center justify-content-center gap-2 bg-success" disabled={saving}>
                         {saving ? <span className="spinner-border spinner-border-sm" /> : <FiSave size={14} />}
                         {editTarget ? 'Update' : 'Create'}
                       </button>

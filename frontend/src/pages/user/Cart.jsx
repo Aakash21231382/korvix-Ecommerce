@@ -73,13 +73,16 @@ const Cart = () => {
     try {
       const res = await couponApi.applyCoupon({ code: couponCode.toUpperCase(), order_amount: sellingTotal });
       if (res.success) {
+        const data = res.data;
         setApplied({
-          code:     couponCode.toUpperCase(),
-          type:     res.coupon?.discount_type || res.discount_type,
-          value:    res.coupon?.discount_value || res.discount_value,
-          discount: res.discount_amount || 0,
+          code:     data.code,
+          coupon_id: data.coupon_id,
+          type:     data.discount_type,
+          value:    data.discount_value,
+          discount: Number(data.discount || 0),
         });
-        toast.success(`Coupon applied! ₹${res.discount_amount} off`);
+        toast.success(`Coupon "${data.code}" applied! ₹${Number(data.discount).toLocaleString('en-IN')} off`);
+        setCouponCode('');
       }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Invalid coupon');
@@ -192,10 +195,17 @@ const Cart = () => {
             <h6 className="fw-bold mb-3 d-flex align-items-center gap-2"><FiTag size={15} style={{ color: 'var(--primary)' }} /> Apply Coupon</h6>
             {appliedCoupon ? (
               <div className="d-flex align-items-center justify-content-between p-3 rounded-3" style={{ background: '#d1fae5', border: '1px dashed #10b981' }}>
-                <span className="fw-bold text-success">
-                  <FiTag size={14} className="me-1" />
-                  {appliedCoupon.code} — ₹{appliedCoupon.discount} off applied!
-                </span>
+                <div>
+                  <span className="fw-bold text-success d-flex align-items-center gap-1">
+                    <FiTag size={14} /> {appliedCoupon.code}
+                  </span>
+                  <span className="text-success" style={{ fontSize: 13 }}>
+                    {appliedCoupon.type === 'percent'
+                      ? `${appliedCoupon.value}% off`
+                      : `₹${appliedCoupon.value} flat off`
+                    } — saving ₹{Number(appliedCoupon.discount).toLocaleString('en-IN')}
+                  </span>
+                </div>
                 <button className="btn btn-sm btn-outline-danger rounded-3" onClick={handleRemoveCoupon}>Remove</button>
               </div>
             ) : (

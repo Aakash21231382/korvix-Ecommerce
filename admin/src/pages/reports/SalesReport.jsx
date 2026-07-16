@@ -57,7 +57,7 @@ const SalesReport = () => {
               </div>
             </div>
             <div className="col-12 col-md-3">
-              <button className="btn btn-admin w-100 py-2 fw-semibold" onClick={fetch} disabled={loading}>
+              <button className="btn btn-admin w-100 py-2 fw-semibold bg-info" onClick={fetch} disabled={loading}>
                 {loading ? <span className="spinner-border spinner-border-sm me-2" /> : null}
                 Generate Report
               </button>

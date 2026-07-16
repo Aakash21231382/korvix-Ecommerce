@@ -368,11 +368,11 @@ const ProductForm = () => {
 
             {/* Submit */}
             <div className="d-flex flex-column gap-2">
-              <button type="submit" className="btn btn-admin w-100 py-2 fw-semibold d-flex align-items-center justify-content-center gap-2" disabled={saving || imgUploading}>
+              <button type="submit" className="btn btn-admin w-100 py-2 fw-semibold d-flex align-items-center justify-content-center gap-2 bg-success" disabled={saving || imgUploading}>
                 {saving ? <span className="spinner-border spinner-border-sm" /> : <FiSave size={16} />}
                 {saving ? 'Saving...' : isEdit ? 'Update Product' : 'Create Product'}
               </button>
-              <Link to="/products" className="btn btn-ghost w-100 text-center fw-medium">Cancel</Link>
+              <Link to="/products" className="btn btn-ghost w-100 text-center fw-medium bg-danger">Cancel</Link>
             </div>
 
           </div>

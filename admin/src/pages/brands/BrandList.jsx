@@ -65,7 +65,7 @@ const BrandList = () => {
               <span className="input-group-text bg-light border-end-0"><FiSearch size={14} /></span>
               <input className="form-control bg-light border-start-0 ps-0" placeholder="Search brands..." value={search} onChange={(e) => setSearch(e.target.value)} />
             </div>
-            <button className="btn btn-admin d-flex align-items-center gap-2" onClick={openAdd}><FiPlus size={15} /> Add Brand</button>
+            <button className="btn btn-admin d-flex align-items-center gap-2 bg-success" onClick={openAdd}><FiPlus size={15} /> Add Brand</button>
           </div>
         </div>
         <div className="table-responsive">
@@ -135,8 +135,8 @@ const BrandList = () => {
                       </div>
                     </div>
                     <div className="modal-footer border-0 px-4 pb-4 pt-0 d-flex gap-2">
-                      <button type="button" className="btn btn-ghost flex-fill" onClick={() => setShowModal(false)}>Cancel</button>
-                      <button type="submit" className="btn btn-admin flex-fill d-flex align-items-center justify-content-center gap-2" disabled={saving}>
+                      <button type="button" className="btn btn-ghost flex-fill bg-danger" onClick={() => setShowModal(false)}>Cancel</button>
+                      <button type="submit" className="btn btn-admin flex-fill d-flex align-items-center justify-content-center gap-2 bg-success" disabled={saving}>
                         {saving ? <span className="spinner-border spinner-border-sm" /> : <FiSave size={14} />}
                         {editTarget ? 'Update' : 'Create'}
                       </button>

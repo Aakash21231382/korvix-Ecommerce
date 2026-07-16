@@ -46,7 +46,7 @@ const CouponList = () => {
       <div className="admin-card">
         <div className="admin-card-header">
           <span className="admin-card-title">Discount Coupons</span>
-          <button className="btn btn-admin d-flex align-items-center gap-2" onClick={() => setShowModal(true)}><FiPlus size={15} /> Create Coupon</button>
+          <button className="btn btn-admin d-flex align-items-center gap-2 bg-success" onClick={() => setShowModal(true)}><FiPlus size={15} /> Create Coupon</button>
         </div>
         <div className="table-responsive">
           <table className="admin-table">
@@ -126,8 +126,8 @@ const CouponList = () => {
                       </div>
                     </div>
                     <div className="modal-footer border-0 px-4 pb-4 pt-0 d-flex gap-2">
-                      <button type="button" className="btn btn-ghost flex-fill" onClick={() => setShowModal(false)}>Cancel</button>
-                      <button type="submit" className="btn btn-admin flex-fill d-flex align-items-center justify-content-center gap-2" disabled={saving}>
+                      <button type="button" className="btn btn-ghost flex-fill bg-danger" onClick={() => setShowModal(false)}>Cancel</button>
+                      <button type="submit" className="btn btn-admin flex-fill d-flex align-items-center justify-content-center  bg-success gap-2" disabled={saving}>
                         {saving ? <span className="spinner-border spinner-border-sm" /> : <FiSave size={14} />} Create
                       </button>
                     </div>

@@ -118,10 +118,11 @@ const BannerSlider = () => {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.28, duration: 0.4 }}
+                  className='banner-slider-button'
                 >
                   <Link
                     to={slide.link}
-                    className="btn btn-primary btn-lg px-4 fw-semibold rounded-pill"
+                    className="btn btn-primary btn-lg px-4  fw-semibold rounded-pill "
                     style={{ fontSize: 15 }}
                   >
                     Shop Now →

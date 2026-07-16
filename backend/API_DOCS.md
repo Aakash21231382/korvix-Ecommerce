@@ -1,263 +1,159 @@
-# E-Commerce API Documentation
+# Korvix E-Commerce — API Documentation
 
 **Base URL:** `http://localhost:5000/api`  
-**Auth:** `Authorization: Bearer <token>` (header mein bhejo)  
-**🔒** = Login required | **👑** = Admin only | **🌐** = Public
+**Auth Header:** `Authorization: Bearer <token>`
+
+| Symbol | Meaning |
+|--------|---------|
+| 🌐 | Public — No auth needed |
+| 🔒 | Login required |
+| 🏪 | Seller or Admin |
+| 👑 | Admin only |
 
 ---
 
 ## 🔐 AUTH — `/api/auth`
 
-### Register
-```
-POST /api/auth/register
-Body (JSON):
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/auth/register` | 🌐 | Register new user / seller |
+| POST | `/auth/verify-otp` | 🌐 | Verify email OTP |
+| POST | `/auth/resend-otp` | 🌐 | Resend OTP |
+| POST | `/auth/login` | 🌐 | Login |
+| GET | `/auth/profile` | 🔒 | Get logged-in user profile |
+| PUT | `/auth/profile` | 🔒 | Update profile |
+| PUT | `/auth/change-password` | 🔒 | Change password |
+| POST | `/auth/forgot-password` | 🌐 | Send forgot password OTP |
+| POST | `/auth/verify-forgot-otp` | 🌐 | Verify forgot password OTP |
+| PUT | `/auth/reset-password` | 🌐 | Reset password with OTP |
+| POST | `/auth/logout` | 🔒 | Logout |
+| DELETE | `/auth/delete-account` | 🔒 | Delete account |
+
+### POST /auth/register
+```json
 {
   "name": "Aakash Kumar",
   "email": "aakash@example.com",
   "phone": "9876543210",
-  "password": "Aakash@123"
+  "password": "Aakash@123",
+  "role": "user"
 }
 ```
+> `role`: `"user"` (default) ya `"seller"` — admin sirf DB se banta hai
 
-### Verify OTP
-```
-POST /api/auth/verify-otp
-Body (JSON):
-{
-  "email": "aakash@example.com",
-  "otp": "123456"
-}
+### POST /auth/login
+```json
+{ "email": "aakash@example.com", "password": "Aakash@123" }
 ```
 
-### Resend OTP
-```
-POST /api/auth/resend-otp
-Body (JSON):
-{
-  "email": "aakash@example.com"
-}
+### POST /auth/verify-otp / resend-otp
+```json
+{ "email": "aakash@example.com", "otp": "123456" }
 ```
 
-### Login
-```
-POST /api/auth/login
-Body (JSON):
-{
-  "email": "aakash@example.com",
-  "password": "Aakash@123"
-}
+### PUT /auth/change-password
+```json
+{ "oldPassword": "Aakash@123", "newPassword": "NewPass@456" }
 ```
 
-### Get Profile 🔒
-```
-GET /api/auth/profile
-```
-
-### Update Profile 🔒
-```
-PUT /api/auth/profile
-Body (JSON):
-{
-  "name": "Aakash Kumar",
-  "phone": "9876543210"
-}
+### POST /auth/forgot-password
+```json
+{ "email": "aakash@example.com" }
 ```
 
-### Change Password 🔒
-```
-PUT /api/auth/change-password
-Body (JSON):
-{
-  "oldPassword": "Aakash@123",
-  "newPassword": "NewPass@456"
-}
+### PUT /auth/reset-password
+```json
+{ "email": "aakash@example.com", "otp": "123456", "newPassword": "NewPass@456" }
 ```
 
-### Forgot Password
-```
-POST /api/auth/forgot-password
-Body (JSON):
-{
-  "email": "aakash@example.com"
-}
-```
-
-### Verify Forgot OTP
-```
-POST /api/auth/verify-forgot-otp
-Body (JSON):
-{
-  "email": "aakash@example.com",
-  "otp": "123456"
-}
-```
-
-### Reset Password
-```
-PUT /api/auth/reset-password
-Body (JSON):
-{
-  "email": "aakash@example.com",
-  "otp": "123456",
-  "newPassword": "NewPass@456"
-}
-```
-
-### Logout 🔒
-```
-POST /api/auth/logout
-```
-
-### Delete Account 🔒
-```
-DELETE /api/auth/delete-account
-Body (JSON):
-{
-  "password": "Aakash@123"
-}
+### DELETE /auth/delete-account
+```json
+{ "password": "Aakash@123" }
 ```
 
 ---
 
 ## 📦 PRODUCTS — `/api/products`
 
-### Get All Products 🌐
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| GET | `/products` | 🌐 | Get all products (with filters) |
+| GET | `/products/:id` | 🌐 | Get product by ID |
+| POST | `/products` | 🏪 | Create product |
+| PUT | `/products/:id` | 🏪 | Update product |
+| DELETE | `/products/:id` | 🏪 | Delete product |
+
+### GET /products — Query Params
 ```
-GET /api/products
-Query Params (all optional):
-  page=1
-  limit=10
-  search=shirt
-  category_id=2
-  brand=Nike
-  minPrice=100
-  maxPrice=5000
-  featured=true
-  trending=true
-  newArrival=true
-  status=active
-  sort=latest | price_asc | price_desc | name_asc | name_desc | oldest
+page=1 | limit=10 | search=shirt | category_id=2 | brand=Nike
+minPrice=100 | maxPrice=5000 | featured=true | trending=true
+newArrival=true | status=active | seller_id=5
+sort=latest | price_asc | price_desc | name_asc | name_desc | oldest
 ```
 
-### Get Product By ID 🌐
-```
-GET /api/products/:id
-```
-
-### Create Product 👑
-```
-POST /api/products
-Body (JSON):
+### POST /products (Create)
+```json
 {
   "name": "Nike Air Max",
   "short_description": "Premium sports shoe",
-  "description": "Full description here...",
+  "description": "Full description...",
   "category_id": 1,
   "brand": "Nike",
+  "brand_id": 2,
   "sku": "NIKE-AM-001",
-  "barcode": "1234567890",
   "mrp": 5000,
   "selling_price": 3999,
   "discount": 20,
   "stock": 100,
   "min_stock": 5,
-  "thumbnail": "https://image-url.com/img.jpg",
+  "thumbnail": "https://image.com/img.jpg",
   "weight": 500,
-  "length": 30,
-  "width": 15,
-  "height": 10,
   "color": "Black",
   "size": "42",
-  "material": "Mesh",
   "warranty": "6 months",
-  "meta_title": "Nike Air Max Shoes",
-  "meta_description": "Buy Nike Air Max online",
-  "keywords": "nike,shoes,sports",
+  "return_policy": "7_days_replacement",
   "is_featured": true,
   "is_trending": false,
   "is_new_arrival": true,
-  "status": "active"
+  "status": "active",
+  "seller_id": null
 }
 ```
-
-### Update Product 👑
-```
-PUT /api/products/:id
-Body (JSON): (same as create)
-```
-
-### Delete Product 👑
-```
-DELETE /api/products/:id
-```
+> `return_policy`: `7_days_replacement | 7_days_return | 10_days_replacement | no_return | non_returnable`  
+> Seller login ke saath create karne pe `seller_id` automatically set hota hai
 
 ---
 
 ## 🖼️ PRODUCT IMAGES — `/api/products`
 
-### Get Product Images 🌐
-```
-GET /api/products/:productId/images
-```
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| GET | `/products/:productId/images` | 🌐 | Get product images |
+| POST | `/products/:productId/images` | 🏪 | Upload images (form-data) |
+| PUT | `/products/:productId/thumbnail` | 🏪 | Set thumbnail |
+| PUT | `/products/:productId/images/order` | 🏪 | Reorder images |
+| DELETE | `/products/images/:imageId` | 🏪 | Delete image |
 
-### Add Product Images 👑
 ```
-POST /api/products/:productId/images
-Body (form-data):
-  images: [file1, file2, ...]   (max 10 files)
-```
-
-### Set Thumbnail 👑
-```
-PUT /api/products/:productId/thumbnail
-Body (JSON):
-{
-  "image_id": 3
-}
-```
-
-### Update Image Order 👑
-```
-PUT /api/products/:productId/images/order
-Body (JSON):
-{
-  "order": [
-    { "id": 1, "sort_order": 0 },
-    { "id": 2, "sort_order": 1 }
-  ]
-}
-```
-
-### Delete Product Image 👑
-```
-DELETE /api/products/images/:imageId
+POST /products/:productId/images — form-data: images[] (max 10 files)
+PUT  /products/:productId/thumbnail — { "image_id": 3 }
+PUT  /products/:productId/images/order — { "order": [{"id":1,"sort_order":0}] }
 ```
 
 ---
 
 ## 🗂️ CATEGORIES — `/api/categories`
 
-### Get All Categories 🌐
-```
-GET /api/categories
-Query Params (optional):
-  page=1
-  limit=10
-  search=electronics
-  status=active
-  sort=ASC | DESC
-```
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| GET | `/categories` | 🌐 | Get all categories |
+| GET | `/categories/:id` | 🌐 | Get category by ID |
+| POST | `/categories` | 👑 | Create category |
+| PUT | `/categories/:id` | 👑 | Update category |
+| DELETE | `/categories/:id` | 👑 | Delete category |
 
-### Get Category By ID 🌐
-```
-GET /api/categories/:id
-```
-
-### Create Category 👑
-```
-POST /api/categories
-Body (JSON):
+### POST /categories
+```json
 {
   "name": "Electronics",
   "description": "Electronic items",
@@ -265,140 +161,76 @@ Body (JSON):
   "status": "active",
   "is_featured": true,
   "sort_order": 1,
+  "image": "https://image.com/cat.jpg",
   "meta_title": "Electronics",
   "meta_description": "Buy electronics online"
 }
-```
-
-### Update Category 👑
-```
-PUT /api/categories/:id
-Body (JSON): (same as create)
-```
-
-### Delete Category 👑
-```
-DELETE /api/categories/:id
 ```
 
 ---
 
 ## 🏷️ BRANDS — `/api/brands`
 
-### Get All Brands 🌐
-```
-GET /api/brands
-Query Params (optional):
-  page=1
-  limit=10
-  search=nike
-  status=active
-  sort=latest | oldest | a-z | z-a
-```
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| GET | `/brands` | 🌐 | Get all brands |
+| GET | `/brands/:id` | 🌐 | Get brand by ID |
+| POST | `/brands` | 👑 | Create brand |
+| PUT | `/brands/:id` | 👑 | Update brand |
+| DELETE | `/brands/:id` | 👑 | Delete brand |
 
-### Get Brand By ID 🌐
-```
-GET /api/brands/:id
-```
-
-### Create Brand 👑
-```
-POST /api/brands
-Body (JSON):
-{
-  "name": "Nike",
-  "logo": "https://logo-url.com/nike.png",
-  "description": "Just Do It",
-  "website": "https://nike.com",
-  "status": "active"
-}
-```
-
-### Update Brand 👑
-```
-PUT /api/brands/:id
-Body (JSON): (same as create, all optional)
-```
-
-### Delete Brand 👑
-```
-DELETE /api/brands/:id
+### POST /brands
+```json
+{ "name": "Nike", "logo": "https://logo.com/nike.png" }
 ```
 
 ---
 
 ## ❤️ WISHLIST — `/api/wishlist`
 
-### Add to Wishlist 🔒
-```
-POST /api/wishlist/add
-Body (JSON):
-{
-  "product_id": 5
-}
-```
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/wishlist/add` | 🔒 | Add to wishlist |
+| GET | `/wishlist` | 🔒 | Get wishlist |
+| DELETE | `/wishlist/remove/:productId` | 🔒 | Remove item |
+| DELETE | `/wishlist/clear` | 🔒 | Clear wishlist |
 
-### Get Wishlist 🔒
-```
-GET /api/wishlist
-```
-
-### Remove from Wishlist 🔒
-```
-DELETE /api/wishlist/remove/:productId
-```
-
-### Clear Wishlist 🔒
-```
-DELETE /api/wishlist/clear
+```json
+POST /wishlist/add — { "product_id": 5 }
 ```
 
 ---
 
 ## 🛒 CART — `/api/cart`
 
-### Add to Cart 🔒
-```
-POST /api/cart
-Body (JSON):
-{
-  "product_id": 5,
-  "quantity": 2
-}
-```
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/cart` | 🔒 | Add to cart |
+| GET | `/cart` | 🔒 | Get cart |
+| PUT | `/cart/:cartId` | 🔒 | Update quantity |
+| DELETE | `/cart/:cartId` | 🔒 | Remove item |
+| DELETE | `/cart/clear` | 🔒 | Clear cart |
 
-### Get Cart 🔒
-```
-GET /api/cart
-```
-
-### Update Cart Item 🔒
-```
-PUT /api/cart/:cartId
-Body (JSON):
-{
-  "quantity": 3
-}
-```
-
-### Remove Cart Item 🔒
-```
-DELETE /api/cart/:cartId
-```
-
-### Clear Cart 🔒
-```
-DELETE /api/cart/clear
+```json
+POST /cart — { "product_id": 5, "quantity": 2 }
+PUT  /cart/:cartId — { "quantity": 3 }
 ```
 
 ---
 
 ## 📍 ADDRESSES — `/api/addresses`
 
-### Add Address 🔒
-```
-POST /api/addresses
-Body (JSON):
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/addresses` | 🔒 | Add address |
+| GET | `/addresses` | 🔒 | Get all addresses |
+| GET | `/addresses/:id` | 🔒 | Get address by ID |
+| PUT | `/addresses/:id` | 🔒 | Update address |
+| PATCH | `/addresses/:id/default` | 🔒 | Set as default |
+| DELETE | `/addresses/:id` | 🔒 | Delete address |
+
+### POST /addresses
+```json
 {
   "full_name": "Aakash Kumar",
   "phone": "9876543210",
@@ -413,50 +245,40 @@ Body (JSON):
 }
 ```
 
-### Get All Addresses 🔒
-```
-GET /api/addresses
-```
-
-### Get Address By ID 🔒
-```
-GET /api/addresses/:id
-```
-
-### Update Address 🔒
-```
-PUT /api/addresses/:id
-Body (JSON): (same as add)
-```
-
-### Set Default Address 🔒
-```
-PATCH /api/addresses/:id/default
-```
-
-### Delete Address 🔒
-```
-DELETE /api/addresses/:id
-```
-
 ---
 
 ## 🎟️ COUPONS — `/api/coupons`
 
-### Apply Coupon 🔒
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/coupons/apply` | 🔒 | Apply coupon to order |
+| POST | `/coupons` | 🏪 | Create coupon |
+| GET | `/coupons` | 🏪 | Get all coupons |
+| PUT | `/coupons/:id` | 🏪 | Update coupon |
+| DELETE | `/coupons/:id` | 🏪 | Delete coupon |
+
+### POST /coupons/apply
+```json
+{ "code": "SAVE50", "order_amount": 2000 }
 ```
-POST /api/coupons/apply
-Body (JSON):
+**Response:**
+```json
 {
-  "code": "SAVE50",
-  "order_amount": 2000
+  "success": true,
+  "data": {
+    "coupon_id": 1,
+    "code": "SAVE50",
+    "discount_type": "percent",
+    "discount_value": 10,
+    "discount": 200,
+    "order_amount": 2000,
+    "final_amount": 1800
+  }
 }
 ```
 
-### Create Coupon 👑
-```
-POST /api/coupons
-Body (JSON):
+### POST /coupons (Create)
+```json
 {
   "code": "SAVE50",
   "discount_type": "percent",
@@ -469,198 +291,136 @@ Body (JSON):
 ```
 > `discount_type`: `"percent"` ya `"flat"`
 
-### Get All Coupons 👑
-```
-GET /api/coupons
-```
-
-### Update Coupon 👑
-```
-PUT /api/coupons/:id
-Body (JSON):
-{
-  "discount_type": "flat",
-  "discount_value": 50,
-  "min_order_amount": 300,
-  "max_discount": null,
-  "usage_limit": 200,
-  "expires_at": "2027-01-01",
-  "is_active": true
-}
-```
-
-### Delete Coupon 👑
-```
-DELETE /api/coupons/:id
-```
-
 ---
 
 ## 📋 ORDERS — `/api/orders`
 
-### Place Order 🔒
-```
-POST /api/orders
-Body (JSON):
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/orders` | 🔒 | Place order |
+| GET | `/orders/my-orders` | 🔒 | Get my orders |
+| GET | `/orders/:orderId` | 🔒 | Get order by ID |
+| PATCH | `/orders/:orderId/cancel` | 🔒 | Cancel order |
+| GET | `/orders/seller-orders` | 🏪 | Get seller's orders |
+| PATCH | `/orders/:orderId/seller-status` | 🏪 | Update order status (seller) |
+| GET | `/orders` | 👑 | Get all orders |
+| PATCH | `/orders/:orderId/status` | 👑 | Update order status (admin) |
+
+### POST /orders (Place)
+```json
 {
   "address_id": 1,
   "payment_method": "cod",
-  "coupon_id": null
+  "coupon_code": "SAVE50"
 }
 ```
 > `payment_method`: `"cod"` ya `"online"`
 
-### Get My Orders 🔒
+### GET /orders — Admin Query Params
 ```
-GET /api/orders/my-orders
-Query Params (optional):
-  page=1
-  limit=10
-  status=pending | confirmed | shipped | delivered | cancelled
+page=1 | limit=10 | status=pending | payment_status=paid
 ```
 
-### Get Order By ID 🔒
+### GET /orders/seller-orders — Query Params
 ```
-GET /api/orders/:orderId
-```
-
-### Cancel Order 🔒
-```
-PATCH /api/orders/:orderId/cancel
+page=1 | limit=15 | status=pending | confirmed | shipped | delivered | cancelled
 ```
 
-### Get All Orders 👑
+### PATCH /orders/:orderId/seller-status
+```json
+{ "order_status": "shipped" }
 ```
-GET /api/orders
-Query Params (optional):
-  page=1
-  limit=10
-  status=pending
-  payment_status=paid | pending | failed | refunded
-```
+> Seller allowed: `confirmed | shipped | delivered` (only forward transitions)
 
-### Update Order Status 👑
+### PATCH /orders/:orderId/status — Admin
+```json
+{ "order_status": "delivered", "payment_status": "paid" }
 ```
-PATCH /api/orders/:orderId/status
-Body (JSON):
-{
-  "order_status": "shipped",
-  "payment_status": "paid"
-}
-```
-> `order_status`: `pending | confirmed | shipped | delivered | cancelled`  
-> `payment_status`: `pending | paid | failed | refunded`
 
 ---
 
 ## 💳 PAYMENTS — `/api/payments`
 
-### Create Razorpay Order 🔒
-```
-POST /api/payments/create-order
-Body (JSON):
-{
-  "order_id": 12
-}
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/payments/create-order` | 🔒 | Create Razorpay order |
+| POST | `/payments/verify` | 🔒 | Verify Razorpay payment |
+| POST | `/payments/webhook` | 🌐 | Razorpay webhook |
+| POST | `/payments/refund` | 👑 | Refund payment |
+| GET | `/payments/:orderId` | 🔒 | Get payment details |
+
+### POST /payments/create-order
+```json
+{ "order_id": 12 }
 ```
 
-### Verify Payment 🔒
-```
-POST /api/payments/verify
-Body (JSON):
+### POST /payments/verify
+```json
 {
   "razorpay_order_id": "order_xxxxx",
   "razorpay_payment_id": "pay_xxxxx",
-  "razorpay_signature": "signature_string",
+  "razorpay_signature": "sig_xxxxx",
   "order_id": 12
 }
 ```
 
-### Razorpay Webhook 🌐
+### POST /payments/refund
+```json
+{ "order_id": 12, "amount": 500 }
 ```
-POST /api/payments/webhook
-Body: (Razorpay automatically sends this)
-```
-
-### Refund Payment 👑
-```
-POST /api/payments/refund
-Body (JSON):
-{
-  "order_id": 12,
-  "amount": 500
-}
-```
-> `amount` is optional — agar nahi bheja toh full refund
-
-### Get Payment Details 🔒
-```
-GET /api/payments/:orderId
-```
+> `amount` optional — omit for full refund
 
 ---
 
 ## 🔄 RETURNS — `/api/returns`
 
-### Request Return 🔒
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/returns` | 🔒 | Request return |
+| GET | `/returns/my` | 🔒 | Get my returns |
+| GET | `/returns/seller` | 🏪 | Get seller's returns |
+| GET | `/returns/all` | 👑 | Get all returns |
+| PATCH | `/returns/:returnId/status` | 👑 | Update return status |
+
+### POST /returns (form-data)
 ```
-POST /api/returns
-Body (JSON):
-{
-  "order_id": 12,
-  "reason": "Product is damaged"
-}
+reason: "Product is damaged"
+description: "The screen is cracked"
+order_id: 12
+images: [file1, file2]   (optional, max 5)
 ```
 
-### Get My Returns 🔒
-```
-GET /api/returns/my
-```
-
-### Get All Returns 👑
-```
-GET /api/returns/all
-Query Params (optional):
-  page=1
-  limit=10
-  status=pending | approved | rejected | refunded
-```
-
-### Update Return Status 👑
-```
-PATCH /api/returns/:returnId/status
-Body (JSON):
+### PATCH /returns/:returnId/status
+```json
 {
   "status": "approved",
   "admin_note": "Return approved. Pickup scheduled."
 }
 ```
-> `status`: `pending | approved | rejected | refunded`
+> `status`: `requested | approved | rejected | picked | refunded`
+
+### GET /returns/seller — Query Params
+```
+page=1 | limit=20 | status=requested | approved | rejected | picked | refunded
+```
 
 ---
 
 ## 🚚 SHIPPING — `/api/shipping`
 
-### Check Pincode Serviceability 🌐
-```
-GET /api/shipping/pincode/:pincode
-Example: GET /api/shipping/pincode/110001
-```
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| GET | `/shipping/pincode/:pincode` | 🌐 | Check pincode serviceability |
+| GET | `/shipping/order/:orderId` | 🔒 | Get shipment details |
+| PUT | `/shipping/order/:orderId` | 🏪 | Update shipment |
 
-### Get Shipment Details 🔒
-```
-GET /api/shipping/order/:orderId
-```
-
-### Update Shipment 👑
-```
-PUT /api/shipping/order/:orderId
-Body (JSON):
+### PUT /shipping/order/:orderId
+```json
 {
   "tracking_number": "DTDC123456",
   "courier": "DTDC",
   "status": "in_transit",
-  "estimated_delivery": "2026-07-15",
+  "estimated_delivery": "2026-07-20",
   "location": "Mumbai Hub",
   "message": "Package in transit"
 }
@@ -671,369 +431,266 @@ Body (JSON):
 
 ## ⭐ REVIEWS — `/api/reviews`
 
-### Add Review 🔒
-```
-POST /api/reviews
-Body (JSON):
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/reviews` | 🔒 | Add review |
+| GET | `/reviews/my` | 🔒 | Get my reviews |
+| GET | `/reviews/seller` | 🏪 | Get seller's product reviews |
+| GET | `/reviews/product/:productId` | 🌐 | Get product reviews |
+| PATCH | `/reviews/:reviewId/helpful` | 🌐 | Mark helpful |
+| DELETE | `/reviews/:reviewId` | 🔒 | Delete review |
+
+### POST /reviews
+```json
 {
   "product_id": 5,
   "order_id": 12,
   "rating": 4,
   "title": "Great product!",
-  "comment": "Very satisfied with this purchase."
+  "comment": "Very satisfied."
 }
 ```
+> Only allowed for delivered orders | One review per product per order
 
-### Get Product Reviews 🌐
+### GET /reviews/seller — Query Params
 ```
-GET /api/reviews/product/:productId
-Query Params (optional):
-  page=1
-  limit=10
-  rating=4
-  sort=latest | helpful
+page=1 | limit=20 | rating=4
 ```
 
-### Get My Reviews 🔒
+### GET /reviews/product/:productId — Query Params
 ```
-GET /api/reviews/my
-```
-
-### Mark Review Helpful 🌐
-```
-PATCH /api/reviews/:reviewId/helpful
-```
-
-### Delete Review 🔒
-```
-DELETE /api/reviews/:reviewId
+page=1 | limit=10 | rating=4 | sort=latest | helpful
 ```
 
 ---
 
 ## 🔍 SEARCH — `/api/search`
 
-### Search Products 🌐
-```
-GET /api/search?q=nike
-Query Params:
-  q=nike                (required)
-  page=1
-  limit=20
-  category_id=2
-  brand_id=3
-  minPrice=100
-  maxPrice=5000
-  rating=4
-  sort=relevance | price_asc | price_desc | rating | newest | popularity
-  in_stock=true
-```
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| GET | `/search` | 🌐 | Search products |
+| GET | `/search/suggestions` | 🌐 | Search suggestions |
+| GET | `/search/trending` | 🌐 | Trending searches |
+| GET | `/search/history` | 🔒 | Search history |
+| DELETE | `/search/history` | 🔒 | Clear history |
 
-### Search Suggestions 🌐
+### GET /search — Query Params
 ```
-GET /api/search/suggestions?q=ni
-```
-
-### Trending Searches 🌐
-```
-GET /api/search/trending
-```
-
-### Search History 🔒
-```
-GET /api/search/history
-```
-
-### Clear Search History 🔒
-```
-DELETE /api/search/history
+q=nike (required) | page=1 | limit=20 | category_id=2
+minPrice=100 | maxPrice=5000 | rating=4 | in_stock=true
+sort=relevance | price_asc | price_desc | rating | newest | popularity
 ```
 
 ---
 
 ## 🖼️ BANNERS — `/api/banners`
 
-### Get Active Banners 🌐
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| GET | `/banners` | 🌐 | Get active banners |
+| GET | `/banners/all` | 🏪 | Get all banners |
+| POST | `/banners` | 🏪 | Create banner |
+| PUT | `/banners/:id` | 🏪 | Update banner |
+| DELETE | `/banners/:id` | 🏪 | Delete banner |
+
+### GET /banners — Query Params
 ```
-GET /api/banners
-Query Params (optional):
-  position=hero | sidebar | popup
+position=hero | middle | sidebar | popup
 ```
 
-### Get All Banners 👑
-```
-GET /api/banners/all
-```
-
-### Create Banner 👑
-```
-POST /api/banners
-Body (JSON):
+### POST /banners
+```json
 {
   "title": "Summer Sale",
-  "image_url": "https://image-url.com/banner.jpg",
-  "link": "/sale",
+  "image_url": "https://image.com/banner.jpg",
+  "link": "/products",
   "position": "hero",
   "sort_order": 1,
   "starts_at": "2026-07-01",
   "ends_at": "2026-07-31"
 }
 ```
-
-### Update Banner 👑
-```
-PUT /api/banners/:id
-Body (JSON):
-{
-  "title": "Updated Sale",
-  "image_url": "https://image-url.com/banner2.jpg",
-  "link": "/new-sale",
-  "position": "hero",
-  "sort_order": 0,
-  "is_active": true,
-  "starts_at": "2026-07-01",
-  "ends_at": "2026-08-31"
-}
-```
-
-### Delete Banner 👑
-```
-DELETE /api/banners/:id
-```
+> `position`: `hero | middle | sidebar | popup`  
+> `hero` = top carousel | `middle` = between sections | `sidebar` = beside products | `popup` = on page load
 
 ---
 
 ## 📄 CMS PAGES — `/api/cms`
 
-### Get All Pages 🌐
-```
-GET /api/cms
-```
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| GET | `/cms` | 🌐 | Get all pages |
+| GET | `/cms/:slug` | 🌐 | Get page by slug |
+| POST | `/cms` | 👑 | Create page |
+| PUT | `/cms/:id` | 👑 | Update page |
+| DELETE | `/cms/:id` | 👑 | Delete page |
 
-### Get Page By Slug 🌐
-```
-GET /api/cms/:slug
-Example: GET /api/cms/about-us
-```
-
-### Create Page 👑
-```
-POST /api/cms
-Body (JSON):
+### POST /cms
+```json
 {
   "title": "About Us",
-  "content": "<h1>About Us</h1><p>We are...</p>",
-  "meta_title": "About Us - E-Commerce",
-  "meta_desc": "Learn more about us"
-}
-```
-
-### Update Page 👑
-```
-PUT /api/cms/:id
-Body (JSON):
-{
-  "title": "About Us",
-  "content": "<h1>Updated content</h1>",
+  "content": "<h1>About</h1><p>We are...</p>",
   "meta_title": "About Us",
-  "meta_desc": "Updated meta",
-  "is_active": true
+  "meta_desc": "Learn about us"
 }
-```
-
-### Delete Page 👑
-```
-DELETE /api/cms/:id
 ```
 
 ---
 
 ## 🔔 NOTIFICATIONS — `/api/notifications`
 
-### Get Notifications 🔒
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| GET | `/notifications` | 🔒 | Get notifications |
+| PATCH | `/notifications/:id/read` | 🔒 | Mark as read |
+| PATCH | `/notifications/read-all` | 🔒 | Mark all as read |
+| DELETE | `/notifications/:id` | 🔒 | Delete notification |
+
+### GET /notifications — Query Params
 ```
-GET /api/notifications
-Query Params (optional):
-  page=1
-  limit=20
-  unread_only=true
+page=1 | limit=20 | unread_only=true
 ```
 
-### Mark as Read 🔒
-```
-PATCH /api/notifications/:id/read
-```
-
-### Mark All as Read 🔒
-```
-PATCH /api/notifications/read-all
-```
-
-### Delete Notification 🔒
-```
-DELETE /api/notifications/:id
-```
+**Notification Types:** `order | offer | system | payment | review`
 
 ---
 
 ## 👛 WALLET — `/api/wallet`
 
-### Get Wallet Balance & Transactions 🔒
-```
-GET /api/wallet
-```
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| GET | `/wallet` | 🔒 | Get wallet balance + recent transactions |
+| GET | `/wallet/transactions` | 🔒 | Get all transactions |
 
-### Get All Transactions 🔒
+### GET /wallet/transactions — Query Params
 ```
-GET /api/wallet/transactions
-Query Params (optional):
-  page=1
-  limit=20
+page=1 | limit=20
 ```
 
 ---
 
 ## 🏆 LOYALTY POINTS — `/api/loyalty`
 
-### Get Loyalty Points 🔒
-```
-GET /api/loyalty
-```
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| GET | `/loyalty` | 🔒 | Get points balance + history |
+| POST | `/loyalty/redeem` | 🔒 | Redeem points |
 
-### Redeem Points 🔒
+### POST /loyalty/redeem
+```json
+{ "points": 100 }
 ```
-POST /api/loyalty/redeem
-Body (JSON):
-{
-  "points": 100
-}
-```
-> 1 point = ₹0.25 discount | ₹10 spent = 1 point earned
+> `1 point = ₹0.25 discount` | `₹10 spent = 1 point earned`
 
 ---
 
 ## 🎧 SUPPORT TICKETS — `/api/support`
 
-### Create Ticket 🔒
-```
-POST /api/support
-Body (JSON):
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/support` | 🔒 | Create ticket |
+| GET | `/support/my` | 🔒 | Get my tickets |
+| GET | `/support/all` | 👑 | Get all tickets |
+| GET | `/support/:id` | 🔒 | Get ticket by ID |
+| POST | `/support/:id/reply` | 🔒 | Reply to ticket |
+| PATCH | `/support/:id/close` | 🔒 | Close ticket |
+
+### POST /support
+```json
 {
   "subject": "Order not received",
-  "message": "My order #12 has not arrived yet.",
+  "message": "My order #12 has not arrived.",
   "order_id": 12,
   "priority": "high"
 }
 ```
 > `priority`: `low | medium | high`
 
-### Get My Tickets 🔒
-```
-GET /api/support/my
-```
-
-### Get All Tickets 👑
-```
-GET /api/support/all
-Query Params (optional):
-  page=1
-  limit=10
-  status=open | in_progress | closed
-  priority=low | medium | high
+### POST /support/:id/reply
+```json
+{ "message": "We are looking into this.", "is_admin": false }
 ```
 
-### Get Ticket By ID 🔒
+### GET /support/all — Query Params
 ```
-GET /api/support/:id
-```
-
-### Reply to Ticket 🔒
-```
-POST /api/support/:id/reply
-Body (JSON):
-{
-  "message": "We are looking into this.",
-  "is_admin": false
-}
-```
-
-### Close Ticket 🔒
-```
-PATCH /api/support/:id/close
+page=1 | limit=10 | status=open | in_progress | resolved | closed | priority=high
 ```
 
 ---
 
 ## ☁️ UPLOAD — `/api/upload`
 
-### Upload Single Image 👑
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/upload/single` | 🏪 | Upload single image |
+| POST | `/upload/multiple` | 🏪 | Upload multiple images |
+
 ```
-POST /api/upload/single
-Body (form-data):
-  image: <file>
+POST /upload/single   — form-data: image (1 file, max 5MB)
+POST /upload/multiple — form-data: images[] (max 10 files, max 5MB each)
+Allowed types: JPG, JPEG, PNG, WEBP
 ```
 
-### Upload Multiple Images 👑
-```
-POST /api/upload/multiple
-Body (form-data):
-  images: [file1, file2, ...]   (max 10)
+**Response:**
+```json
+{
+  "success": true,
+  "data": { "url": "https://res.cloudinary.com/..." }
+}
 ```
 
 ---
 
 ## 🛡️ ADMIN — `/api/admin`
 
-### Dashboard Stats 👑
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| GET | `/admin/dashboard` | 👑 | Dashboard stats |
+| GET | `/admin/reports/sales` | 👑 | Sales report |
+| GET | `/admin/users` | 👑 | Get all users |
+| PATCH | `/admin/users/:userId/toggle` | 👑 | Toggle user active/inactive |
+| GET | `/admin/products/low-stock` | 👑 | Low stock products |
+| GET | `/admin/sellers` | 👑 | Get all sellers |
+| GET | `/admin/seller/earnings` | 🏪 | Seller earnings stats |
+| GET | `/admin/seller/reports` | 🏪 | Seller sales report |
+
+### GET /admin/reports/sales — Query Params
 ```
-GET /api/admin/dashboard
+from=2026-01-01 | to=2026-07-16 | group_by=day | week | month
 ```
 
-### Sales Report 👑
+### GET /admin/seller/earnings — Response
+```json
+{
+  "success": true,
+  "data": {
+    "total_orders": 45,
+    "gross_revenue": 125000,
+    "commission_paid": 12500,
+    "net_earnings": 112500,
+    "this_month_earnings": 35000,
+    "today_earnings": 2500,
+    "total_products": 12
+  }
+}
 ```
-GET /api/admin/reports/sales
-Query Params (optional):
-  from=2026-01-01
-  to=2026-07-11
-  group_by=day | week | month
+> Admin: platform-wide data | Seller: only their own data
+
+### GET /admin/seller/reports — Query Params
+```
+from=2026-01-01 | to=2026-07-16 | group_by=day | week | month
 ```
 
-### Get All Users 👑
+### GET /admin/users — Query Params
 ```
-GET /api/admin/users
-Query Params (optional):
-  page=1
-  limit=20
-  search=aakash
-  status=active | inactive
-```
-
-### Toggle User Status 👑
-```
-PATCH /api/admin/users/:userId/toggle
-```
-
-### Low Stock Products 👑
-```
-GET /api/admin/products/low-stock
+page=1 | limit=20 | search=aakash | status=active | inactive
 ```
 
 ---
 
-## 📝 Quick Reference
+## 📊 Common Response Formats
 
-| Symbol | Meaning |
-|--------|---------|
-| 🌐 | Public — No auth needed |
-| 🔒 | Login required — `Authorization: Bearer <token>` |
-| 👑 | Admin only — Login + `role = admin` |
-
-### Auth Header Example
-```
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-```
-
-### Common Response Format
+### Success
 ```json
 {
   "success": true,
@@ -1042,10 +699,47 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 }
 ```
 
-### Error Response Format
+### Error
 ```json
 {
   "success": false,
   "message": "Error description"
 }
+```
+
+### Paginated
+```json
+{
+  "success": true,
+  "total": 100,
+  "currentPage": 1,
+  "totalPages": 10,
+  "data": []
+}
+```
+
+---
+
+## 🔑 Auth Header Example
+```
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+---
+
+## 📋 Order Status Flow
+```
+pending → confirmed → shipped → delivered
+                              ↘ cancelled (from pending or confirmed only)
+```
+
+## 🔄 Return Status Flow
+```
+requested → approved → picked → refunded
+          ↘ rejected
+```
+
+## 🚚 Shipment Status Flow
+```
+pending → picked → in_transit → out_for_delivery → delivered
 ```

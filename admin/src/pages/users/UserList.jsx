@@ -52,7 +52,7 @@ const UserList = () => {
               <input className="form-control bg-light border-start-0 ps-0" placeholder="Search name, email..."
                 value={search} onChange={(e) => setSearch(e.target.value)} />
             </div>
-            <button type="submit" className="btn btn-admin px-3">Search</button>
+            <button type="submit" className="btn btn-admin px-3 bg-primary">Search</button>
           </form>
         </div>
 

@@ -5,7 +5,8 @@ import { FiLock, FiMail, FiEye, FiEyeOff } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import { adminApi } from '../../api/adminApi';
 import { adminLoginSuccess } from '../../store/slices/adminAuthSlice';
-import logoImg from '../../assets/Korvix.png';
+// import logoImg from '../../assets/Korvix.png';
+import logoImg from '../../assets/Korvix.png'
 
 const AdminLogin = () => {
   const [form, setForm]       = useState({ email: '', password: '' });
@@ -41,13 +42,13 @@ const AdminLogin = () => {
   return (
     <div
       className="min-vh-100 d-flex align-items-center justify-content-center px-3"
-      style={{ background: 'linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%)' }}
+      style={{ background: 'linear-gradient(135deg, #544032 0%, #0f172a 100%)' }}
     >
       <div className="card border-0 shadow-lg rounded-4 overflow-hidden w-100" style={{ maxWidth: 420 }}>
         {/* Header */}
         <div className="p-4 text-center text-white" style={{ background: 'var(--admin-primary)' }}>
           <div className="mb-3">
-            <img src={logoImg} alt="Korvix" style={{ height: 48, width: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+            <img src={logoImg} alt="Korvix" style={{ height: 68, width: 'auto', objectFit: 'contain', borderRadius:50, }} />
           </div>
           <h4 className="fw-bold mb-0">Admin Portal</h4>
           <p className="mb-0 opacity-75" style={{ fontSize: 13 }}>Secure command center</p>
@@ -65,7 +66,7 @@ const AdminLogin = () => {
                 <input
                   type="email"
                   className="form-control bg-light border-start-0 ps-0"
-                  placeholder="admin@korvix.com"
+                  placeholder="Enter admin Email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   disabled={loading}
@@ -83,7 +84,7 @@ const AdminLogin = () => {
                 <input
                   type={showPwd ? 'text' : 'password'}
                   className="form-control bg-light border-start-0 border-end-0 ps-0"
-                  placeholder="••••••••"
+                  placeholder="Enter admin password"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   disabled={loading}
@@ -96,7 +97,7 @@ const AdminLogin = () => {
               </div>
             </div>
 
-            <button type="submit" className="btn btn-admin w-100 py-2 fw-bold" disabled={loading}>
+            <button type="submit" className="btn btn-admin w-100 py-2 fw-bold bg-info" disabled={loading}>
               {loading
                 ? <><span className="spinner-border spinner-border-sm me-2" />Authenticating...</>
                 : 'Login to Dashboard'}

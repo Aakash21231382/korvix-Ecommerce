@@ -70,7 +70,7 @@ const Sidebar = ({ isOpen, onClose }) => {
 
         <div className="admin-sidebar-logo">
           <a href="/" className="text-decoration-none d-flex align-items-center gap-2">
-            <img src={logoImg} alt="Korvix" style={{ height: 42, width: 'auto', objectFit: 'contain' }} />
+            <img src={logoImg} alt="Korvix" style={{ height: 42, width: 'auto', objectFit: 'contain', borderRadius:20, }} />
             <span style={{ fontSize: 13, fontWeight: 600, color: '#131212', opacity: 0.7 }}>Admin</span>
           </a>
         </div>
@@ -102,7 +102,7 @@ const Sidebar = ({ isOpen, onClose }) => {
           <button
             className="sidebar-link border-0 bg-transparent w-100 text-start mt-2"
             onClick={handleLogout}
-            style={{ color: "#141313ff" }}
+            style={{ color: "rgb(255, 16, 16)" }}
           >
             <FiLogOut size={17} /> Logout
           </button>

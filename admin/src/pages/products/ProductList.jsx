@@ -47,9 +47,9 @@ const ProductList = () => {
                 <span className="input-group-text bg-light border-end-0"><FiSearch size={14} /></span>
                 <input className="form-control bg-light border-start-0 ps-0" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
               </div>
-              <button type="submit" className="btn btn-ghost">Go</button>
+              <button type="submit" className="btn btn-ghost bg-info">Go</button>
             </form>
-            <Link to="/products/add" className="btn btn-admin d-flex align-items-center gap-2">
+            <Link to="/products/add" className="btn btn-admin d-flex align-items-center gap-2 bg-success">
               <FiPlus size={15} /> Add Product
             </Link>
           </div>
